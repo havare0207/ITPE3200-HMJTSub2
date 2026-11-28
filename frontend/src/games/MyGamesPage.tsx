@@ -25,7 +25,7 @@ function MyGamesPage() {
 
   async function loadGames() {
     if (!token) {
-      setError("Please log in to view your games.");
+      setGames([]);
       setLoading(false);
       return;
     }

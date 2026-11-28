@@ -100,7 +100,11 @@ function App() {
                     {/* My games page */}
                     <Route
                         path="/games"
-                        element={<MyGamesPage />}
+                        element={
+                            <ProtectedRoute>
+                                <MyGamesPage />
+                            </ProtectedRoute>
+                        }
                     />
 
                     {/* Explore notes - login required */}
