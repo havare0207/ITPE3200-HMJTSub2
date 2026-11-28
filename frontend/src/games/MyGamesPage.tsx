@@ -123,7 +123,7 @@ function MyGamesPage() {
   }
 
   return (
-    <div className="py-3">
+    <div className="my-games-page">
 
       <div className="mb-4">
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
@@ -132,9 +132,9 @@ function MyGamesPage() {
 
         <section
           className="welcome-banner p-4 p-md-5 mb-4 rounded-3 text-white"
-          aria-labelledby="questions-welcome-heading"
+          aria-labelledby="my-games-welcome-heading"
         >
-          <h2 id="questions-welcome-heading">
+          <h2 id="my-games-welcome-heading">
             Welcome to Your Custom Games Collection!
             <span aria-hidden="true"> 🎮</span>
           </h2>
@@ -159,10 +159,20 @@ function MyGamesPage() {
             Create a New Game
           </h2>
 
+        <p className="text-muted">
+            Fields marked with 
+            <span className="text-danger" aria-hidden="true"> * </span>
+            <span className="visually-hidden">an asterisk</span>
+             are required.
+        </p>
+        
           <form onSubmit={handleCreate}>
             <label htmlFor="new-game-name" className="form-label">
-              Game name
+              Game Name
             </label>
+            <span className="text-danger" aria-hidden="true"> *</span>
+            <span className="visually-hidden">required</span>
+
 
             <div className="d-flex flex-column flex-md-row gap-2">
               <input
