@@ -14,12 +14,12 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./site.css";
 
 // Main application component
-import App from "./App.jsx";
+import App from "./App.js";
 
 // Authentication context provider
-import { AuthProvider } from "./auth/AuthContext";
+import { AuthProvider } from "./auth/AuthContext.js";
 
-createRoot(document.getElementById("root")).render(
+createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <AuthProvider>
             <App />

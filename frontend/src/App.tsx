@@ -19,7 +19,7 @@ import NotesPage from "./notes/NotesPage";
 import NoteForm from "./notes/NoteForm";
 import ProtectedRoute from "./auth/ProtectedRoute";
 
-function App() {
+export default function App() {
     return (
         <BrowserRouter>
             <Routes>
@@ -140,6 +140,4 @@ function App() {
         </BrowserRouter>
     );
 }
-
-export default App;
 
