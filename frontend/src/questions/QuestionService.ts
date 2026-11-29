@@ -6,8 +6,7 @@ import type {
 } from "./QuestionTypes";
 
 // Base URL of the Questions API.
-// Replace the port with the HTTPS port from your API launchSettings.json.
-const API_URL = "http://localhost:5234/api/questions";
+const API_URL = "api/questions";
 
 
 // =====================================
