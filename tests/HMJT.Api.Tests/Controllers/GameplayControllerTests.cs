@@ -1078,6 +1078,13 @@ public class GameplayControllerTests
             IEnumerable<int> presetQuestionIds
         ) =>
             throw new NotSupportedException();
+
+        public Task<IEnumerable<PresetQuestion>> GetAllPresetQuestions()
+        {
+            return Task.FromResult<IEnumerable<PresetQuestion>>(
+                Array.Empty<PresetQuestion>());
+        }
+
     }
 
     // A complete Easy deck combines three custom and three preset questions.

@@ -1,5 +1,5 @@
 const GAMEPLAY_API_URL = "http://localhost:5234/api/gameplay";
-
+const GAMES_API_URL = "http://localhost:5234/api/games";
 
 export interface StartGameRequest {
     gameMode: "Standard" | "Custom";
@@ -126,6 +126,23 @@ export interface CustomGameDifficulty {
     isAvailable: boolean;
     availableCategoryCount: number;
     missingCategories: string[];
+}
+
+
+// Represents a preset question available for selection.
+export interface PresetQuestion {
+    presetQuestionId: number;
+    questionText: string;
+    category: string;
+    difficulty: number;
+}
+
+// Contains available and currently linked preset questions.
+export interface PresetQuestionSelection {
+    gameId: number;
+    gameName: string;
+    selectedPresetQuestionIds: number[];
+    availableQuestions: PresetQuestion[];
 }
 
 // =====================================
@@ -368,4 +385,48 @@ export async function getCustomGameDifficulties(
     return handleResponse<CustomGameDifficulty[]>(
         response
     );
+}
+
+// =====================================
+// Preset question management
+// =====================================
+
+// Retrieves available and linked preset questions for an owned game.
+
+export async function getPresetQuestions(
+    token: string,
+    gameId: number
+): Promise<PresetQuestionSelection> {
+    const response = await fetch(
+        `${GAMES_API_URL}/${gameId}/preset-questions`,
+        {
+            method: "GET",
+            headers: getHeaders(token, false)
+        }
+    );
+
+    return handleResponse<PresetQuestionSelection>(response);
+}
+
+// Updates preset-question relationships for a custom game.
+export async function setPresetQuestions(
+    token: string,
+    gameId: number,
+    presetQuestionIds: number[]
+): Promise<void> {
+    const response = await fetch(
+        `${GAMES_API_URL}/${gameId}/preset-questions`,
+        {
+            method: "PUT",
+            headers: getHeaders(token, true),
+            body: JSON.stringify({
+                presetQuestionIds
+            })
+        }
+    );
+
+    // A successful update returns 204 No Content.
+    if (!response.ok) {
+        await handleResponse<never>(response);
+    }
 }
