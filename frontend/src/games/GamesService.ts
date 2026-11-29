@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5234/api/games";
+const API_URL = "api/games";
 
 export interface Game {
   gameId: number;
@@ -8,7 +8,7 @@ export interface Game {
   createdAt: string;
   timesPlayed: number;
 }
-
+ 
 function getAuthHeaders(): HeadersInit {
     const token = localStorage.getItem("codePursuitToken");
     if (!token) {

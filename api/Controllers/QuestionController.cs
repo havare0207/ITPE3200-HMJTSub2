@@ -4,6 +4,7 @@ using HMJT.DTOs;
 using HMJT.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace HMJT.Controllers;
 
@@ -39,6 +40,7 @@ public class QuestionController : ControllerBase
 
         if (string.IsNullOrEmpty(userId))
         {
+            _logger.LogWarning("Unauthorized request to {GetQuestions}: No user ID in token.", nameof(GetQuestions));
             return Unauthorized();
         }
 
@@ -101,6 +103,7 @@ public class QuestionController : ControllerBase
 
         if (string.IsNullOrEmpty(userId))
         {
+            _logger.LogWarning("Unauthorized request to {GetQuestion}: No user ID in token.", nameof(GetQuestion));
             return Unauthorized();
         }
 
@@ -135,6 +138,7 @@ public class QuestionController : ControllerBase
 
         if (string.IsNullOrEmpty(userId))
         {
+            _logger.LogWarning("Unauthorized request to {CreateQuestion}: No user ID in token.", nameof(CreateQuestion));
             return Unauthorized();
         }
 
@@ -186,6 +190,7 @@ public class QuestionController : ControllerBase
 
         if (string.IsNullOrEmpty(userId))
         {
+            _logger.LogWarning("Unauthorized request to {UpdateQuestion}: No user ID in token.", nameof(UpdateQuestion));
             return Unauthorized();
         }
 
@@ -236,6 +241,7 @@ public class QuestionController : ControllerBase
 
         if (string.IsNullOrEmpty(userId))
         {
+            _logger.LogWarning("Unauthorized request to {DeleteQuestion}: No user ID in token.", nameof(DeleteQuestion));
             return Unauthorized();
         }
 
