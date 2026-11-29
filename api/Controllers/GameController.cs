@@ -63,6 +63,131 @@ public class GameController : ControllerBase
         return Ok(ToDto(game));
     }
 
+    // Updates preset-question relationships for an owned game.
+    [HttpPut("{id:int}/preset-questions")]
+    public async Task<IActionResult> SetPresetQuestions(
+        int id,
+        [FromBody] SetPresetQuestionDto request)
+    {
+        string? userId = GetUserId();
+
+        if (userId == null)
+        {
+            return Unauthorized();
+        }
+
+        var game = await _gameRepository.GetByIdForUser(id, userId);
+
+        if (game == null)
+        {
+            _logger.LogWarning(
+                "Preset question update rejected for inaccessible game {GameId}",
+                id);
+
+            return NotFound();
+        }
+
+        // Reject missing or invalid request data.
+        if (!ModelState.IsValid ||
+            request == null ||
+            request.PresetQuestionIds == null)
+        {
+            return BadRequest(new
+            {
+                message = "Invalid preset question selection."
+            });
+        }
+
+        var selectedIds = request.PresetQuestionIds
+            .Distinct()
+            .ToList();
+
+        var availableQuestions =
+            await _gameRepository.GetAllPresetQuestions();
+
+        var validIds = availableQuestions
+            .Select(question => question.PresetQuestionId)
+            .ToHashSet();
+
+        // Every selected question must exist in the preset question pool.
+        if (selectedIds.Any(questionId =>
+            !validIds.Contains(questionId)))
+        {
+            return BadRequest(new
+            {
+                message = "One or more selected preset questions do not exist."
+            });
+        }
+
+        try
+        {
+            await _gameRepository.SetPresetQuestion(
+                id,
+                selectedIds);
+
+            _logger.LogInformation(
+                "Preset question relationships updated for game {GameId}",
+                id);
+
+            return NoContent();
+        }
+        catch (DbUpdateException ex)
+        {
+            _logger.LogError(
+                ex,
+                "Error updating preset questions for game {GameId}",
+                id);
+
+            return StatusCode(500, new
+            {
+                message = "An error occurred while saving preset questions. Please try again."
+            });
+        }
+    }
+
+    // Returns available and selected preset questions for an owned game.
+    [HttpGet("{id:int}/preset-questions")]
+    public async Task<ActionResult<PresetQuestionSelectionDto>>
+        GetPresetQuestions(int id)
+    {
+        string? userId = GetUserId();
+
+        if (userId == null)
+        {
+            return Unauthorized();
+        }
+
+        var game = await _gameRepository.GetByIdForUser(id, userId);
+
+        if (game == null)
+        {
+            _logger.LogWarning(
+                "Preset questions requested for inaccessible game {GameId}",
+                id);
+
+            return NotFound();
+        }
+
+        var availableQuestions =
+            await _gameRepository.GetAllPresetQuestions();
+
+        var dto = new PresetQuestionSelectionDto
+        {
+            GameId = game.GameId,
+            GameName = game.Name,
+
+            SelectedPresetQuestionIds = game.PresetQuestions
+                .Select(question => question.PresetQuestionId)
+                .ToList(),
+
+            AvailableQuestions = availableQuestions
+                .Select(ToPresetQuestionDto)
+                .ToList()
+        };
+
+        return Ok(dto);
+    }
+
     [HttpPost]
     public async Task<ActionResult<GameDto>> CreateGame(
         [FromBody] CreateGameDto createGameDto)
@@ -194,6 +319,19 @@ public class GameController : ControllerBase
             Status = game.Status,
             CreatedAt = game.CreatedAt,
             TimesPlayed = game.TimesPlayed
+        };
+    }
+
+    // Converts a preset question into a safe API response.
+    private static PresetQuestionDto ToPresetQuestionDto(
+        PresetQuestion question)
+    {
+        return new PresetQuestionDto
+        {
+            PresetQuestionId = question.PresetQuestionId,
+            QuestionText = question.QuestionText,
+            Category = question.Category,
+            Difficulty = question.Difficulty
         };
     }
 }
