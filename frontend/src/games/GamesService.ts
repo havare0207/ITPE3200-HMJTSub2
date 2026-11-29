@@ -1,5 +1,5 @@
 
-const API_URL = "api/games";
+const API_URL = "/api/games";
 
 export interface Game {
   gameId: number;
