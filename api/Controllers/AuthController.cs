@@ -111,6 +111,7 @@ public class AuthController : ControllerBase
         {
             // Use a generic message so the API does not reveal
             // whether a particular email address exists.
+            _logger.LogWarning("Failed login attempt: invalid credentials.");
             return Unauthorized(new
             {
                 message = "Invalid email or password."
@@ -127,6 +128,7 @@ public class AuthController : ControllerBase
 
         if (!passwordResult.Succeeded)
         {
+            _logger.LogWarning("Failed login attempt: invalid credentials.");
             return Unauthorized(new
             {
                 message = "Invalid email or password."

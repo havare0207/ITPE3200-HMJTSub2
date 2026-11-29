@@ -6,7 +6,7 @@ import type {
 } from "./QuestionTypes";
 
 // Base URL of the Questions API.
-const API_URL = "api/questions";
+const API_URL = "/api/questions";
 
 
 // =====================================
