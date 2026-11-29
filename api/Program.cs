@@ -180,10 +180,10 @@ var app = builder.Build();
 // Development configuration
 // =====================================
 
+DBInit.Seed(app); // Always migrate + seed 
+
 if (app.Environment.IsDevelopment())
 {
-    DBInit.Seed(app);
-
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
