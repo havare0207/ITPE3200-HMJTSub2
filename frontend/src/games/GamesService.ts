@@ -9,6 +9,20 @@ export interface Game {
   timesPlayed: number;
 }
 
+function getAuthHeaders(): HeadersInit {
+    const token = localStorage.getItem("codePursuitToken");
+    if (!token) {
+        throw new Error(
+            "You are not logged in. Please log in again."
+        );
+    }
+
+    return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+    };
+}
+
 async function handleResponse(response: Response) {
   if (response.ok) {
     if (response.status === 204) return null;

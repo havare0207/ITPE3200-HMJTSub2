@@ -8,9 +8,24 @@ interface ProtectedRouteProps {
 export default function ProtectedRoute({
     children
 }: ProtectedRouteProps) {
-    const { isAuthenticated } = useAuth();
+    const {
+        isAuthenticated,
+        isLoading
+    } = useAuth();
+    
     const location = useLocation();
 
+    // Wait until the stored authentication state
+    // has been restored before checking access.
+    if (isLoading) {
+        return (
+            <p role="status" aria-live="polite">
+                Loading...
+            </p>
+        );
+    }
+
+    // Redirect unauthenticated users to the login page.
     if (!isAuthenticated) {
         return (
             <Navigate
