@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
 interface ProtectedRouteProps {
@@ -12,6 +12,8 @@ export default function ProtectedRoute({
         isAuthenticated,
         isLoading
     } = useAuth();
+    
+    const location = useLocation();
 
     // Wait until the stored authentication state
     // has been restored before checking access.
@@ -25,7 +27,13 @@ export default function ProtectedRoute({
 
     // Redirect unauthenticated users to the login page.
     if (!isAuthenticated) {
-        return <Navigate to="/login" replace />;
+        return (
+            <Navigate
+                to="/login"
+                state={{ from: location }}
+                replace
+            />
+        );
     }
 
     return <>{children}</>;
