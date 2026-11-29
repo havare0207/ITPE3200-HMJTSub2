@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 import { useAuth } from "./AuthContext";
 
 function LoginPage() {
     const navigate = useNavigate();
+    const location = useLocation();
     const { login } = useAuth();
 
     // Form input values.
@@ -37,9 +38,12 @@ function LoginPage() {
                 password
             });
 
-            // Send the user back to the Home page
-            // after a successful login.
-            navigate("/");
+            // Return the user to the requested page after login.
+            const from = location.state?.from;
+
+            navigate(from
+                ? from.pathname + from.search + from.hash
+                : "/", { replace: true });
         } catch (err) {
             setError(
                 err instanceof Error

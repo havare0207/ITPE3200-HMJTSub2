@@ -1,5 +1,4 @@
-
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
 interface ProtectedRouteProps {
@@ -10,9 +9,16 @@ export default function ProtectedRoute({
     children
 }: ProtectedRouteProps) {
     const { isAuthenticated } = useAuth();
+    const location = useLocation();
 
     if (!isAuthenticated) {
-        return <Navigate to="/login" replace />;
+        return (
+            <Navigate
+                to="/login"
+                state={{ from: location }}
+                replace
+            />
+        );
     }
 
     return <>{children}</>;
