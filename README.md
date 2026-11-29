@@ -61,13 +61,6 @@ Open a terminal in the root folder of our project (`ITPE3200-HMJTSub2`).
 ```bash
 dotnet restore .\api\api.csproj
 ```
-
-**Initialize the authentication database** by applying its Entity Framework Core migrations:
-
-```bash
-dotnet ef database update --project .\api\api.csproj --context AuthDbContext
-```
-
 **Start the backend:**
 
 ```bash
@@ -81,12 +74,14 @@ The API will be available at:
 
 The `http` launch profile starts the application in the Development environment.
 
-#### Database initialization
+### Database Initialization
 
 Our project uses two SQLite databases:
 
-- **`auth.db`** stores user and authentication information. Its migrations must be applied manually using the command above.
-- **`GameDatabase.db`** stores game-related information. It is automatically created or updated through Entity Framework Core migrations when the backend starts in Development.
+- **`auth.db`** stores user and authentication information. It is automatically created and updated through Entity Framework Core migrations when the backend starts.
+- **`GameDatabase.db`** stores game-related information. It is automatically created or updated through Entity Framework Core migrations when the backend starts in the Development environment.
+
+Both database contexts are initialized automatically when the backend starts. No manual database migration is required when setting up a fresh copy of the project.
 
 Preset questions are loaded from `api/Data/preset-questions.json` when the game database does not already contain preset questions.
 
@@ -131,11 +126,12 @@ npm run build
 
 ## Configuration
 
-The backend configuration is located in api/appsettings.json, with additional Development settings in api/appsettings.Development.json.
+The backend configuration is located in `api/appsettings.json`, with additional Development settings in `api/appsettings.Development.json`.
 
-The SQLite database files are created locally and are excluded from Git. When setting up a fresh copy of our project, follow the database initialization instructions above.
+The SQLite database files are created locally and are excluded from Git. When setting up a fresh copy of the project, start the backend to initialize both database contexts automatically.
 
 The JWT configuration currently included in the project is intended for development and should not be used as production credentials.
+
 
 ---
 
