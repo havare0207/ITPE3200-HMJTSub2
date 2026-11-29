@@ -56,15 +56,10 @@ The backend API and frontend must be started separately. Keep both running while
 
 Open a terminal in the root folder of our project (`ITPE3200-HMJTSub2`).
 
-**Restore the backend dependencies:**
-
-```bash
-dotnet restore .\api\api.csproj
-```
 **Start the backend:**
 
 ```bash
-dotnet run --project .\api\api.csproj --launch-profile http
+dotnet run --project ./api/api.csproj --launch-profile http
 ```
 
 The API will be available at:
