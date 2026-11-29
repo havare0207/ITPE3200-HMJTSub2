@@ -44,56 +44,79 @@ Main features include:
 - .NET SDK 10.0 (developed with 10.0.400) – https://dotnet.microsoft.com/download
 - Node.js 24.x with npm (developed with 24.13.1) – https://nodejs.org
 - No external services or API keys are needed. The databases are SQLite files.
+-Entity Framework Core CLI version 10.0.14
 
 ---
 
-## How to run
+## How to run our project
 
-Open two terminals.
+The backend API and frontend must be started separately. Keep both running while using the application.
 
-**1. Start the API**
+### 1. Start the backend
+
+Open a terminal in the root folder of our project (`ITPE3200-HMJTSub2`).
+
+**Restore the backend dependencies:**
 
 ```bash
-cd api
-dotnet run --launch-profile http
+dotnet restore .\api\api.csproj
 ```
 
-The launch profile sets `ASPNETCORE_ENVIRONMENT=Development`. This is required:
-the database migration and the preset-question seeding only run in Development.
-The first start applies the migrations and loads the preset questions from
-`api/Data/preset-questions.json`. The API runs on http://localhost:5234 and its
-documentation (Scalar) opens at http://localhost:5234/scalar/v1.
+**Initialize the authentication database** by applying its Entity Framework Core migrations:
 
-**2. Start the frontend**
+```bash
+dotnet ef database update --project .\api\api.csproj --context AuthDbContext
+```
+
+**Start the backend:**
+
+```bash
+dotnet run --project .\api\api.csproj --launch-profile http
+```
+
+The API will be available at:
+
+- **API:** [http://localhost:5234](http://localhost:5234)
+- **API documentation (Scalar):** [http://localhost:5234/scalar/v1](http://localhost:5234/scalar/v1)
+
+The `http` launch profile starts the application in the Development environment.
+
+#### Database initialization
+
+Our project uses two SQLite databases:
+
+- **`auth.db`** stores user and authentication information. Its migrations must be applied manually using the command above.
+- **`GameDatabase.db`** stores game-related information. It is automatically created or updated through Entity Framework Core migrations when the backend starts in Development.
+
+Preset questions are loaded from `api/Data/preset-questions.json` when the game database does not already contain preset questions.
+
+### 2. Start the frontend
+
+Open a second terminal in the root folder of our project.
+
+**Navigate to the frontend folder:**
 
 ```bash
 cd frontend
-npm install
+```
+
+**Install the frontend dependencies:**
+
+```bash
+npm ci
+```
+
+**Start the development server:**
+
+```bash
 npm run dev
 ```
 
-Open the URL shown in the terminal (normally http://localhost:5173). Vite
-forwards requests to `/api` to the API on port 5234, so the API must be running
-first and must use that port. Note that npm install requires internet access.
+The frontend will be available at:
 
-## Backend unit tests
+- **Frontend:** [http://localhost:5173](http://localhost:5173)
 
-From the project root directory, run:
-
-```bash
-dotnet test tests/HMJT.Api.Tests/HMJT.Api.Tests.csproj 
-```
-
-## Logging in
-
-There are no pre-made accounts. Click **Register** and create one. Password
-rules: at least 10 characters, with an uppercase letter, a lowercase letter,
-a digit and a special character. Then log in.
-
-Standard games can be played without an account. Custom games, questions,
-game management and notes require login. A login lasts 2 hours.
-
----
+The frontend uses Vite to communicate with the backend API through its development proxy.
 
 ## Build and check
 
@@ -108,10 +131,11 @@ npm run build
 
 ## Configuration
 
-`api/appsettings.json` contains the SQLite connection strings
-(`GameDatabase.db`, `auth.db`) and the JWT settings. The JWT key in this file is
-a **development key only** and must be replaced (for example through an
-environment variable or user secrets) before any real deployment.
+The backend configuration is located in api/appsettings.json, with additional Development settings in api/appsettings.Development.json.
+
+The SQLite database files are created locally and are excluded from Git. When setting up a fresh copy of our project, follow the database initialization instructions above.
+
+The JWT configuration currently included in the project is intended for development and should not be used as production credentials.
 
 ---
 
